@@ -3,6 +3,7 @@
 ## Codebase Patterns
 - Put canonical planning/spec artifacts at the repo root or under `spec/`, and cross-link them from `README.md` so future agent sessions have a single obvious discovery path.
 - Keep schema, trust, and policy guidance in separate canonical docs: `SPEC.md` for manifest structure, `TRUST_MODEL.md` for verification layers, and `POLICY_MODEL.md` for enforcement checkpoints and enums.
+- Keep registry responsibilities explicitly limited to immutable package storage, indexing, and metadata resolution; installation and execution behavior belong in separate runtime-oriented docs.
 
 Started: Tue Apr 14 23:43:29 EDT 2026
 ---
@@ -23,4 +24,13 @@ Started: Tue Apr 14 23:43:29 EDT 2026
   - Patterns discovered: this planning work benefits from one canonical document per concern, with `README.md` acting as the discovery index rather than the source of truth.
   - Gotchas encountered: the manifest schema already exposes permission levels and side-effect values, so trust/policy docs should extend those terms instead of inventing parallel vocabulary.
   - Useful context: hosted verification and enterprise policy are now explicitly out of scope for the portable manifest, which should help keep future registry and runtime work standards-first.
+---
+## 2026-04-14 23:49:45 EDT - US-003
+- Implemented the canonical registry foundation docs in `REGISTRY_MODEL.md`, defining namespace, publisher, package, and version entities along with immutable publication and resolution flows.
+- Added `IMPLEMENTATION_PLAN.md` to sequence registry scaffolding after manifest, trust, and policy foundations, and updated `README.md` and `SPEC.md` to point future sessions at the new sources of truth.
+- Files changed: `IMPLEMENTATION_PLAN.md`, `README.md`, `REGISTRY_MODEL.md`, `SPEC.md`, `prd.json`, `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: registry planning stays clearer when entity definitions and lifecycle flows live in a dedicated `REGISTRY_MODEL.md`, while sequencing decisions live separately in `IMPLEMENTATION_PLAN.md`.
+  - Gotchas encountered: acceptance criteria for lifecycle work hinge on preserving the boundary between registry metadata resolution and runtime execution, so docs should restate that separation explicitly.
+  - Useful context: there is still no `AGENTS.md` in this repo, so reusable planning guidance currently needs to be preserved in `progress.txt` and cross-linked canonical docs.
 ---

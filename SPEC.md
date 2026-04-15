@@ -54,3 +54,12 @@ Manifest validation is only one part of the v0 package contract. The implementat
 - [POLICY_MODEL.md](/Users/agentwit/Documents/code/agent-skills-market/POLICY_MODEL.md): publish-time, install-time, and execute-time policy checkpoints plus canonical permission and side-effect classes
 
 These documents define how portable manifest fields map to future registry and runtime enforcement without turning hosted verification or enterprise policy into mandatory schema fields.
+
+## Registry References
+
+Manifest validation is intentionally narrower than registry behavior. The canonical registry and lifecycle guidance now lives in:
+
+- [REGISTRY_MODEL.md](/Users/agentwit/Documents/code/agent-skills-market/REGISTRY_MODEL.md): namespace, publisher, package, and version entities plus immutable publish and resolution flows
+- [IMPLEMENTATION_PLAN.md](/Users/agentwit/Documents/code/agent-skills-market/IMPLEMENTATION_PLAN.md): implementation sequencing that places registry scaffolding after manifest, trust, and policy foundations
+
+These references keep schema validation focused on document correctness while the registry model defines package storage, indexing, and metadata resolution responsibilities.
