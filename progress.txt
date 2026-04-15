@@ -2,6 +2,7 @@
 
 ## Codebase Patterns
 - Put canonical planning/spec artifacts at the repo root or under `spec/`, and cross-link them from `README.md` so future agent sessions have a single obvious discovery path.
+- Keep `PROJECT_INSTRUCTIONS.md` as the authoritative startup order and mirror that same context-pack order from `README.md` so discovery and execution guidance do not drift.
 - Keep schema, trust, and policy guidance in separate canonical docs: `SPEC.md` for manifest structure, `TRUST_MODEL.md` for verification layers, and `POLICY_MODEL.md` for enforcement checkpoints and enums.
 - Keep registry responsibilities explicitly limited to immutable package storage, indexing, and metadata resolution; installation and execution behavior belong in separate runtime-oriented docs.
 
@@ -33,4 +34,13 @@ Started: Tue Apr 14 23:43:29 EDT 2026
   - Patterns discovered: registry planning stays clearer when entity definitions and lifecycle flows live in a dedicated `REGISTRY_MODEL.md`, while sequencing decisions live separately in `IMPLEMENTATION_PLAN.md`.
   - Gotchas encountered: acceptance criteria for lifecycle work hinge on preserving the boundary between registry metadata resolution and runtime execution, so docs should restate that separation explicitly.
   - Useful context: there is still no `AGENTS.md` in this repo, so reusable planning guidance currently needs to be preserved in `progress.txt` and cross-linked canonical docs.
+---
+## 2026-04-15 00:04:32 EDT - US-004
+- Reworked `README.md` into the root context-pack index so autonomous sessions can discover the canonical planning docs in the same order defined by `PROJECT_INSTRUCTIONS.md`.
+- Added explicit context-pack guidance to `FEATURES.md`, tightened `PROJECT_INSTRUCTIONS.md` to preserve the source-of-truth boundary, and updated `AGENTS.md` with the reusable startup-order pattern.
+- Files changed: `AGENTS.md`, `FEATURES.md`, `PROJECT_INSTRUCTIONS.md`, `README.md`, `prd.json`, `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: context-pack maintenance is clearer when `PROJECT_INSTRUCTIONS.md` owns the startup sequence and `README.md` mirrors that order as the discovery surface.
+  - Gotchas encountered: the root `README.md` can drift back toward starter-template copy unless it is treated as part of the planning system rather than generic scaffold docs.
+  - Useful context: `FEATURES.md` now records the context-pack contract explicitly, which should make future doc additions easier to integrate without another product-definition pass.
 ---
