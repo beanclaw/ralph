@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "manifestVersion": "0.1.0",
+    "name": "hello-world",
+    "version": "0.1.0",
+    "publisher": "agent-skills-market",
+    "summary": "Returns a deterministic greeting for smoke-test validation.",
+    "description": "Minimal valid fixture for Skill manifest schema validation.",
+    "license": "MIT",
+    "homepage": "https://example.com/skills/hello-world",
+    "repository": "https://example.com/agent-skills-market/hello-world",
+    "keywords": [
+      "example",
+      "validation"
+    ]
+  },
+  "interface": {
+    "inputs": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Optional name to personalize the greeting."
+      }
+    ],
+    "outputs": [
+      {
+        "name": "message",
+        "type": "string",
+        "required": true,
+        "description": "Rendered greeting."
+      }
+    ],
+    "entrypoint": "run"
+  },
+  "execution": {
+    "runtime": "node",
+    "entry": "dist/index.js",
+    "environment": [
+      "LOG_LEVEL"
+    ],
+    "timeouts": {
+      "startupMs": 1000,
+      "executionMs": 5000
+    }
+  },
+  "auth": {
+    "mode": "none",
+    "requirements": [
+      {
+        "type": "none",
+        "name": "no-auth"
+      }
+    ]
+  },
+  "permissions": {
+    "network": "none",
+    "filesystem": "read",
+    "process": "none",
+    "notes": "Reads fixture input from the local package only."
+  },
+  "sideEffects": {
+    "class": "read-only",
+    "reversible": true,
+    "observability": "logs"
+  },
+  "integrity": {
+    "distribution": "archive",
+    "digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "signature": "sigstore://example/hello-world@0.1.0"
+  },
+  "testing": {
+    "smokeTestCommand": "npm run smoke",
+    "fixtures": [
+      {
+        "name": "default-input",
+        "path": "fixtures/default.json"
+      }
+    ]
+  }
+}

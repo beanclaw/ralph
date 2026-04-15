@@ -1,0 +1,47 @@
+# Skill Manifest Spec
+
+This repository now defines the canonical v0 Skill manifest contract in [spec/skill-manifest.schema.json](/Users/agentwit/Documents/code/agent-skills-market/spec/skill-manifest.schema.json).
+
+## Scope
+
+The v0 schema is the machine-readable baseline for portable Skill packages. It requires these top-level sections:
+
+- `metadata`
+- `interface`
+- `execution`
+- `auth`
+- `permissions`
+- `sideEffects`
+- `integrity`
+- `testing`
+
+The schema is intentionally strict at the document level. Top-level and nested objects use `additionalProperties: false` where the contract needs deterministic parsing, so manifest authors cannot silently invent fields that tooling ignores.
+
+## Validation Fixtures
+
+Reference fixtures live alongside the schema:
+
+- Valid fixture: [spec/fixtures/valid/hello-world.manifest.json](/Users/agentwit/Documents/code/agent-skills-market/spec/fixtures/valid/hello-world.manifest.json)
+- Invalid fixture: [spec/fixtures/invalid/missing-auth.manifest.json](/Users/agentwit/Documents/code/agent-skills-market/spec/fixtures/invalid/missing-auth.manifest.json)
+
+These fixtures are intended for validator smoke tests:
+
+- The valid fixture should pass JSON Schema validation unchanged.
+- The invalid fixture should fail because it omits the required `auth` section.
+
+## Schema-Level vs Package-Level Validation
+
+Schema-level validation answers: "Does this manifest conform to the v0 document contract?"
+
+It covers structural guarantees such as required sections, field types, enums, and basic string formats.
+
+Package-level validation answers: "Is this Skill package complete and publishable?"
+
+That broader validation happens outside JSON Schema and includes checks such as:
+
+- Whether `execution.entry` actually exists in the package archive
+- Whether referenced testing fixtures are present on disk
+- Whether the declared digest matches the packaged artifact
+- Whether publisher identity and policy requirements are satisfied
+
+The split is deliberate. JSON Schema keeps manifest parsing deterministic, while package-level validation enforces artifact, registry, and trust rules that depend on files, signatures, or external policy state.

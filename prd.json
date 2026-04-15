@@ -1,0 +1,63 @@
+{
+  "project": "agent-skills-market",
+  "branchName": "feature/manifest-schema-and-cycle-start",
+  "description": "Refine the standard-first planning work into an implementation-ready development cycle by formalizing the Skill manifest schema, trust and policy primitives, registry foundations, and project context pack for autonomous coding agents.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Implement Skill manifest v0 schema and validation fixtures",
+      "description": "As a coding agent, I need a canonical machine-readable Skill manifest schema plus valid and invalid fixtures so that I can build deterministic validation tooling without guessing package rules.",
+      "acceptanceCriteria": [
+        "A machine-readable JSON Schema exists for Skill manifests and matches the v0 product docs.",
+        "The schema enforces required top-level sections for metadata, interface, execution, auth, permissions, sideEffects, integrity, and testing.",
+        "At least one valid manifest fixture and one invalid manifest fixture exist and are referenced by project documentation.",
+        "The spec documentation explains the difference between schema-level validation and package-level validation."
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "This is the first implementation wedge because all downstream tooling depends on a stable manifest contract."
+    },
+    {
+      "id": "US-002",
+      "title": "Define trust, permissions, and policy primitives in implementation-ready form",
+      "description": "As a coding agent, I need explicit trust layers, permission semantics, side-effect classes, and policy evaluation points so that I can implement metadata fields and future enforcement hooks consistently.",
+      "acceptanceCriteria": [
+        "Project docs define trust layers for publisher identity, artifact integrity, execution safety, observability, and reputation.",
+        "Project docs define policy evaluation points at publish time, install time, and execute time.",
+        "Permissions and side-effect classifications are explicit enough to support enums, rule checks, or policy filters in code.",
+        "The docs clearly separate open-standard metadata surfaces from hosted enterprise policy and verification features."
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "Trust and policy are product-defining constraints, not optional documentation."
+    },
+    {
+      "id": "US-003",
+      "title": "Define registry and package lifecycle foundations",
+      "description": "As a coding agent, I need a clear registry domain model and package lifecycle so that I can scaffold publish, resolve, and discovery behavior without conflating registry concerns with execution runtime concerns.",
+      "acceptanceCriteria": [
+        "Project docs define namespace, package, version, and publisher as core registry entities.",
+        "Project docs define publication and resolution flows for immutable package versions.",
+        "The MVP scope keeps registry responsibilities limited to package storage, indexing, and metadata resolution.",
+        "The implementation plan sequences registry scaffolding after spec and trust foundations."
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "Registry must stay package-centric in v0."
+    },
+    {
+      "id": "US-004",
+      "title": "Prepare the project context pack for autonomous coding sessions",
+      "description": "As a coding agent, I need the project instructions and planning docs to enumerate the canonical context files so that future autonomous sessions load the right product, spec, trust, and implementation guidance up front.",
+      "acceptanceCriteria": [
+        "PROJECT_INSTRUCTIONS.md lists all canonical planning and specification files in startup context.",
+        "VISION.md, PRD.md, SPEC.md, TRUST_MODEL.md, POLICY_MODEL.md, REGISTRY_MODEL.md, and IMPLEMENTATION_PLAN.md are aligned on terminology and boundaries.",
+        "FEATURES.md reflects the current planning and implementation queue.",
+        "The development cycle can start without needing another round of product-definition work."
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "This story ensures continuity across future coding-agent sessions."
+    }
+  ]
+}

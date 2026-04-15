@@ -1,0 +1,16 @@
+# Ralph Progress Log
+
+## Codebase Patterns
+- Put canonical planning/spec artifacts at the repo root or under `spec/`, and cross-link them from `README.md` so future agent sessions have a single obvious discovery path.
+
+Started: Tue Apr 14 23:43:29 EDT 2026
+---
+## 2026-04-14 23:45:32 EDT - US-001
+- Implemented the canonical Skill manifest v0 JSON Schema in `spec/skill-manifest.schema.json` with strict required sections for metadata, interface, execution, auth, permissions, sideEffects, integrity, and testing.
+- Added a valid fixture and an invalid fixture under `spec/fixtures/` and documented their intended validation behavior in `SPEC.md` and `README.md`.
+- Files changed: `README.md`, `SPEC.md`, `prd.json`, `progress.txt`, `spec/skill-manifest.schema.json`, `spec/fixtures/valid/hello-world.manifest.json`, `spec/fixtures/invalid/missing-auth.manifest.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: top-level product/spec docs do not exist by default in this scaffold, so new canonical planning docs should be introduced explicitly rather than inferred from the app template.
+  - Gotchas encountered: the repo does not define root-level quality checks in `prd.json`, so validation currently depends on targeted artifact checks plus the existing `api` and `web` build scripts.
+  - Useful context: `SPEC.md` now carries the normative explanation of schema-level versus package-level validation, while `README.md` is the lightweight discovery surface for those artifacts.
+---

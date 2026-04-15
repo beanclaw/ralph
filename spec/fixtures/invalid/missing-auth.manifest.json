@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "manifestVersion": "0.1.0",
+    "name": "broken-example",
+    "version": "0.1.0",
+    "publisher": "agent-skills-market",
+    "summary": "Invalid fixture that omits required auth metadata.",
+    "license": "MIT"
+  },
+  "interface": {
+    "inputs": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "result",
+        "type": "string",
+        "required": true
+      }
+    ]
+  },
+  "execution": {
+    "runtime": "node",
+    "entry": "dist/index.js"
+  },
+  "permissions": {
+    "network": "none",
+    "filesystem": "read",
+    "process": "none"
+  },
+  "sideEffects": {
+    "class": "read-only",
+    "reversible": true,
+    "observability": "logs"
+  },
+  "integrity": {
+    "distribution": "archive",
+    "digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "testing": {
+    "smokeTestCommand": "npm run smoke",
+    "fixtures": [
+      {
+        "name": "default-input",
+        "path": "fixtures/default.json"
+      }
+    ]
+  }
+}
