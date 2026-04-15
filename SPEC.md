@@ -45,3 +45,12 @@ That broader validation happens outside JSON Schema and includes checks such as:
 - Whether publisher identity and policy requirements are satisfied
 
 The split is deliberate. JSON Schema keeps manifest parsing deterministic, while package-level validation enforces artifact, registry, and trust rules that depend on files, signatures, or external policy state.
+
+## Trust And Policy References
+
+Manifest validation is only one part of the v0 package contract. The implementation-ready trust and policy primitives live in these companion docs:
+
+- [TRUST_MODEL.md](/Users/agentwit/Documents/code/agent-skills-market/TRUST_MODEL.md): trust layers for publisher identity, artifact integrity, execution safety, observability, and reputation
+- [POLICY_MODEL.md](/Users/agentwit/Documents/code/agent-skills-market/POLICY_MODEL.md): publish-time, install-time, and execute-time policy checkpoints plus canonical permission and side-effect classes
+
+These documents define how portable manifest fields map to future registry and runtime enforcement without turning hosted verification or enterprise policy into mandatory schema fields.

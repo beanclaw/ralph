@@ -2,6 +2,7 @@
 
 ## Codebase Patterns
 - Put canonical planning/spec artifacts at the repo root or under `spec/`, and cross-link them from `README.md` so future agent sessions have a single obvious discovery path.
+- Keep schema, trust, and policy guidance in separate canonical docs: `SPEC.md` for manifest structure, `TRUST_MODEL.md` for verification layers, and `POLICY_MODEL.md` for enforcement checkpoints and enums.
 
 Started: Tue Apr 14 23:43:29 EDT 2026
 ---
@@ -13,4 +14,13 @@ Started: Tue Apr 14 23:43:29 EDT 2026
   - Patterns discovered: top-level product/spec docs do not exist by default in this scaffold, so new canonical planning docs should be introduced explicitly rather than inferred from the app template.
   - Gotchas encountered: the repo does not define root-level quality checks in `prd.json`, so validation currently depends on targeted artifact checks plus the existing `api` and `web` build scripts.
   - Useful context: `SPEC.md` now carries the normative explanation of schema-level versus package-level validation, while `README.md` is the lightweight discovery surface for those artifacts.
+---
+## 2026-04-14 23:47:36 EDT - US-002
+- Implemented canonical trust and policy docs in `TRUST_MODEL.md` and `POLICY_MODEL.md`, covering trust layers, publish/install/execute checkpoints, permission semantics, side-effect classes, and the boundary between portable metadata and hosted enforcement.
+- Updated `SPEC.md` and `README.md` to cross-link the new trust/policy artifacts from the manifest spec entry points.
+- Files changed: `POLICY_MODEL.md`, `README.md`, `SPEC.md`, `TRUST_MODEL.md`, `prd.json`, `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: this planning work benefits from one canonical document per concern, with `README.md` acting as the discovery index rather than the source of truth.
+  - Gotchas encountered: the manifest schema already exposes permission levels and side-effect values, so trust/policy docs should extend those terms instead of inventing parallel vocabulary.
+  - Useful context: hosted verification and enterprise policy are now explicitly out of scope for the portable manifest, which should help keep future registry and runtime work standards-first.
 ---

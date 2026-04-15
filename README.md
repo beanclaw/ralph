@@ -13,6 +13,8 @@ This repo also contains the v0 Skill manifest contract used for autonomous-agent
 
 - Canonical schema: [spec/skill-manifest.schema.json](/Users/agentwit/Documents/code/agent-skills-market/spec/skill-manifest.schema.json)
 - Spec notes: [SPEC.md](/Users/agentwit/Documents/code/agent-skills-market/SPEC.md)
+- Trust model: [TRUST_MODEL.md](/Users/agentwit/Documents/code/agent-skills-market/TRUST_MODEL.md)
+- Policy model: [POLICY_MODEL.md](/Users/agentwit/Documents/code/agent-skills-market/POLICY_MODEL.md)
 - Validation fixtures: [spec/fixtures/valid/hello-world.manifest.json](/Users/agentwit/Documents/code/agent-skills-market/spec/fixtures/valid/hello-world.manifest.json) and [spec/fixtures/invalid/missing-auth.manifest.json](/Users/agentwit/Documents/code/agent-skills-market/spec/fixtures/invalid/missing-auth.manifest.json)
 
 ## Project structure

@@ -28,7 +28,7 @@
         "The docs clearly separate open-standard metadata surfaces from hosted enterprise policy and verification features."
       ],
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "notes": "Trust and policy are product-defining constraints, not optional documentation."
     },
     {
